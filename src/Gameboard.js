@@ -22,12 +22,15 @@ class Gameboard {
     const row = number - 1;
     const col = letters.findIndex((item) => item === letter.toUpperCase());
     const ship = new Ship(length);
-    if (row < 0 || row > 9 || col < 0 || col > 9)
+    if (row < 0 || row > 9 || col < 0 || col > 9){
       throw Error("Row or Column are not within bounds!");
+      return;
+    }
     if (direction === "n" && row - ship.length >= 0) {
       for (let i = 0; i < ship.length; i++) {
         if (this.board[row - i][col] !== "0") {
           throw Error("Ships overlap!");
+          return;
         }
       }
       this.ships.push(ship);
@@ -38,6 +41,7 @@ class Gameboard {
       for (let i = 0; i < ship.length; i++) {
         if (this.board[row + i][col] !== "0") {
           throw Error("Ships overlap!");
+          return;
         }
       }
       this.ships.push(ship);
@@ -48,6 +52,7 @@ class Gameboard {
       for (let i = 0; i < ship.length; i++) {
         if (this.board[row][col + i] !== "0") {
           throw Error("Ships overlap!");
+          return;
         }
       }
       this.ships.push(ship);
@@ -58,6 +63,7 @@ class Gameboard {
       for (let i = 0; i < ship.length; i++) {
         if (this.board[row][col - i] !== "0") {
           throw Error("Ships overlap!");
+          return;
         }
       }
       this.ships.push(ship);
@@ -66,6 +72,7 @@ class Gameboard {
       }
     } else {
       throw Error("Out of bounds!");
+      return;
     }
   }
 
@@ -76,7 +83,7 @@ class Gameboard {
     const check = [...this.board[row][col]];
     if (check.includes("X")) throw Error("Already a hit here!")
     else if(this.board[row][col] === "0"){
-        this.board[row][col] === "X";
+        this.board[row][col] = "X";
     } else {
         this.ships[Number(this.board[row][col]) - 1].hit();
         this.board[row][col] += "X";

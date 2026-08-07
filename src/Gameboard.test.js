@@ -31,17 +31,24 @@ test("Receives attacks, marks them, and sends hit to boat", () => {
   expect(gameBoard.board[2][2]).toMatch("2X");
 });
 
+test("Marks hits that didnt land", () => {
+  const gameBoard = new Gameboard();
+  gameBoard.placeShip("B", 2, "s", 3);
+  gameBoard.receiveAttack("A", 1);
+  expect(gameBoard.board[0][0]).toMatch("X");
+});
+
 test("allSunk returns false when some ships arent sunk", () => {
-    const gameBoard = new Gameboard();
-    gameBoard.placeShip("A", 1, "s", 2);
-    gameBoard.receiveAttack("A", 1);
-    expect(gameBoard.allSunk()).toBeFalsy;
+  const gameBoard = new Gameboard();
+  gameBoard.placeShip("A", 1, "s", 2);
+  gameBoard.receiveAttack("A", 1);
+  expect(gameBoard.allSunk()).toBeFalsy;
 });
 
 test("allSunk returns true when all ships are sunk", () => {
-    const gameBoard = new Gameboard();
-    gameBoard.placeShip("A", 1, "s", 2);
-    gameBoard.receiveAttack("A", 1);
-    gameBoard.receiveAttack("A", 2);
-    expect(gameBoard.allSunk()).toBeTruthy;
+  const gameBoard = new Gameboard();
+  gameBoard.placeShip("A", 1, "s", 2);
+  gameBoard.receiveAttack("A", 1);
+  gameBoard.receiveAttack("A", 2);
+  expect(gameBoard.allSunk()).toBeTruthy;
 });
