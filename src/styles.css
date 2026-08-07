@@ -1,5 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
 * {
+    font-family: 'Roboto', 'Times New Roman', Times, serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+#board, #computerBoard {
+    display: grid;
+    grid-template-rows: repeat(11, 1fr);
+    grid-template-columns: repeat(11, 1fr);
+    height: 300px;
+    width: 300px;
+    align-items: center;
+    justify-content: center;
+    row-rule: 1px solid #ccc;
+    column-rule: 1px solid #ccc;
+}
+
+#board > p, #computerBoard > p{
+    text-align: center;
+}
+
+#board > div, #computerBoard > div{
+    aspect-ratio: 1/1;
+}
+
+#ship {
+    background-color: gray;
+}
+
+#hit {
+    background-color: red;
+}
+
+#shiphit {
+    background-color: pink;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(253, 229, 253);
 }
